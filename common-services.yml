@@ -116,15 +116,17 @@ services:
   #   volumes:
   #     - ./shogun-boot/keystore/cacerts:/etc/pki/ca-trust/extracted/java/cacerts
   #     - ./shogun-gs-interceptor/application.yml:/config/application.yml
+
   shogun-solr:
     container_name: ${CONTAINER_NAME_PREFIX}-solr
     image: solr:9.11.0
     volumes:
       - ./shogun-solr/solr_data:/var/solr
       - ./shogun-solr/jts.jar:/opt/solr/server/solr-webapp/webapp/WEB-INF/lib/jts.jar
+
   shogun-gis-client-docs:
     container_name: ${CONTAINER_NAME_PREFIX}-gis-client-docs
-    image: docker-public.terrestris.de/terrestris/shogun-gis-client-docs:1.1.4
+    image: hub.terrestris.de/shogun/shogun-gis-client-docs:1.1.4
   shogun-admin-client-docs:
     container_name: ${CONTAINER_NAME_PREFIX}-admin-client-docs
-    image: docker-public.terrestris.de/terrestris/shogun-admin-client-docs:1.1.4
+    image: hub.terrestris.de/shogun/shogun-admin-client-docs:1.1.4
