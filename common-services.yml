@@ -61,9 +61,10 @@ services:
       - ./shogun-keycloak/keystore/cacerts:/etc/pki/ca-trust/extracted/java/cacerts
       - ./shogun-keycloak/providers/event-listener-shogun-jar-with-dependencies.jar:/opt/keycloak/providers/event-listener-shogun-jar-with-dependencies.jar
       - ./shogun-keycloak/themes/shogun:/opt/keycloak/themes/shogun
+
   shogun-nginx:
     container_name: ${CONTAINER_NAME_PREFIX}-nginx
-    image: nginx:1.31.10-alpine
+    image: nginx:1.31.11-alpine
     volumes:
       - ./shogun-admin/config/admin-client-config.js:/usr/share/nginx/html/admin/config/admin-client-config.js
       - ./shogun-admin/modelconfigs/:/usr/share/nginx/html/admin/modelconfigs/
