@@ -22,7 +22,7 @@ services:
       - ./shogun-geoserver/keystore/cacerts:/opt/java/openjdk/lib/security/cacerts
   shogun-postgis:
     container_name: ${CONTAINER_NAME_PREFIX}-postgis
-    image: postgis/postgis:16-3.4-alpine
+    image: postgis/postgis:16-3.7-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
